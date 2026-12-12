@@ -21,7 +21,7 @@ final class TradeLacrmAdapterTest extends TestCase
 
     /**
      * @param array<string, mixed> $answers question => what the fake LACRM answers (a Throwable is thrown)
-     * @param array<string, array> $customers LACRM contact id => the live customer
+     * @param array<int|string, array> $customers LACRM contact id => the live customer
      */
     private function adapter(string $selected = 'lacrm', array $answers = [], array $customers = []): TradeLacrmAdapter
     {

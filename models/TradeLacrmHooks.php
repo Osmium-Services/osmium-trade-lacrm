@@ -100,7 +100,9 @@ final class TradeLacrmHooks
             ask: $ask,
             announce: self::announce($db),
             findByRef: static fn(string $ref): ?array => self::customerByRef($ask, $ref),
-            log: static fn(string $message) => \error_log($message),
+            log: static function (string $message): void {
+                \error_log($message);
+            },
         );
     }
 
