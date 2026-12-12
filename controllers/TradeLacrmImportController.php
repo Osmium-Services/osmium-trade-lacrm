@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Osmium\Services\TradeLacrm\Controllers;
 
+use Osmium\Core\Library\OsmiumPDO;
 use Osmium\Modules\Admin\Core\AdminController;
 use Osmium\Services\TradeLacrm\Models\TradeLacrmHooks;
 use Osmium\Services\TradeLacrm\Models\TradeLacrmImport;
@@ -24,7 +25,7 @@ class TradeLacrmImportController extends AdminController
         $notAdmin = !$this->isAdmin();
         if ($notAdmin) $this->redirect('trade/customers/');
 
-        $this->data['admin']['importAvailable'] = TradeLacrmHooks::importer($this->osmium->dataSource) !== null;
+        $this->data['admin']['importAvailable'] = TradeLacrmHooks::importer($this->database()) !== null;
         $this->setView('trade-lacrm-import/index.phtml');
     }
 
@@ -42,9 +43,13 @@ class TradeLacrmImportController extends AdminController
         $notAdmin = !$this->isAdmin();
         if ($notAdmin) $this->admin->jsonError('Only an administrator can import customers');
 
-        $importer = TradeLacrmHooks::importer($this->osmium->dataSource);
+        $importer = TradeLacrmHooks::importer($this->database());
         $noSource = $importer === null;
-        if ($noSource) $this->admin->jsonError('Less Annoying CRM is not the selected customer source.');
+        if ($noSource) {
+            $this->admin->jsonError('Less Annoying CRM is not the selected customer source.');
+
+            return;
+        }
 
         \set_time_limit(300); // LACRM is asked for each contact, a batch at a time
 
@@ -108,5 +113,10 @@ class TradeLacrmImportController extends AdminController
         );
 
         return ['success' => true] + $result;
+    }
+
+    private function database(): OsmiumPDO
+    {
+        return $this->osmium->dataSource ?? throw new \LogicException('The service needs a database connection');
     }
 }

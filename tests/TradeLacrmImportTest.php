@@ -85,6 +85,7 @@ final class TradeLacrmImportTest extends TestCase
         ], ['1' => ['id' => 5]]);
 
         $result = $import->run();
+        $this->assertNotNull($result);
 
         $this->assertSame(['imported' => 1, 'existing' => 1, 'skipped' => []], $result);
         $this->assertSame('trade.customer.approved', $this->announced[0][0]);
@@ -117,6 +118,7 @@ final class TradeLacrmImportTest extends TestCase
     public function test_a_contact_that_could_not_be_fetched_is_skipped_with_the_reason(): void
     {
         $result = $this->import(['lacrm.sales.won' => $this->won('7'), 'lacrm.contacts.get_many' => ['results' => [], 'errors' => ['7' => 'rate limited']]])->run();
+        $this->assertNotNull($result);
 
         $this->assertSame(0, $result['imported']);
         $this->assertSame(['Name 7: could not be fetched from LACRM (rate limited)'], $result['skipped']);
@@ -126,6 +128,7 @@ final class TradeLacrmImportTest extends TestCase
     public function test_a_contact_without_a_usable_email_is_skipped_with_the_reason(): void
     {
         $result = $this->import(['lacrm.sales.won' => $this->won('7'), 'lacrm.contacts.get_many' => ['results' => ['7' => ['Company Name' => 'No Email Ltd']], 'errors' => []]])->run();
+        $this->assertNotNull($result);
 
         $this->assertSame(['Name 7: Primary email is required'], $result['skipped']);
         $this->assertSame([], $this->announced);
@@ -140,6 +143,7 @@ final class TradeLacrmImportTest extends TestCase
         ]);
 
         $result = $import->run();
+        $this->assertNotNull($result);
 
         $this->assertSame(1, $result['imported']);
         $this->assertSame(['Name 1: API down'], $result['skipped']);
@@ -148,6 +152,7 @@ final class TradeLacrmImportTest extends TestCase
     public function test_a_contact_the_event_did_not_save_is_reported_not_counted(): void
     {
         $result = $this->import(['lacrm.sales.won' => $this->won('1'), 'lacrm.contacts.get_many' => ['results' => ['1' => $this->company('One Ltd')], 'errors' => []]], saves: false)->run();
+        $this->assertNotNull($result);
 
         $this->assertSame(0, $result['imported']);
         $this->assertSame(['Name 1: was not saved'], $result['skipped']);
@@ -166,6 +171,7 @@ final class TradeLacrmImportTest extends TestCase
             ['lacrm.sales.won' => $this->won('1'), 'lacrm.contacts.get_many' => ['results' => ['1' => $this->company('One Ltd', 'Shared@Y.test')], 'errors' => []]],
             emailOwners: ['shared@y.test' => 'AG Campers'],
         )->run();
+        $this->assertNotNull($result);
 
         $this->assertSame(0, $result['imported']);
         $this->assertSame(['Name 1: its email is already used by AG Campers, and an email can belong to only one customer'], $result['skipped']);
@@ -195,6 +201,7 @@ final class TradeLacrmImportTest extends TestCase
         $import = $this->import(['lacrm.sales.lost' => $this->lost('1', '2')], ['1' => ['status' => 'active', 'company_name' => 'One Ltd'], '2' => ['status' => 'active', 'company_name' => 'Two Ltd']]);
 
         $result = $import->suspendLost();
+        $this->assertNotNull($result);
 
         $this->assertSame(['suspended' => 2, 'ignored' => 0, 'failed' => []], $result);
         $this->assertSame([['trade.customer.suspended', ['customer' => ['source' => 'lacrm', 'source_ref' => '1']]], ['trade.customer.suspended', ['customer' => ['source' => 'lacrm', 'source_ref' => '2']]]], $this->announced);
@@ -203,6 +210,7 @@ final class TradeLacrmImportTest extends TestCase
     public function test_a_customer_who_is_not_suspended_by_the_event_is_reported(): void
     {
         $result = $this->import(['lacrm.sales.lost' => $this->lost('1')], ['1' => ['status' => 'active', 'company_name' => 'One Ltd']], saves: false)->suspendLost();
+        $this->assertNotNull($result);
 
         $this->assertSame(0, $result['suspended']);
         $this->assertSame(['One Ltd: was not suspended'], $result['failed']);
