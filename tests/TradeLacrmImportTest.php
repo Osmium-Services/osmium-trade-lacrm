@@ -14,8 +14,6 @@ final class TradeLacrmImportTest extends TestCase
 {
     /** @var array<int, array{0: string, 1: array}> */
     private array $announced = [];
-    /** @var array<int, string> */
-    private array $asked = [];
     /** @var array<string, array> LACRM contact id => customer, as the fake database holds them */
     private array $customers = [];
 
@@ -23,12 +21,10 @@ final class TradeLacrmImportTest extends TestCase
     private function import(array $answers, array $customers = [], bool $saves = true, array $emailOwners = []): TradeLacrmImport
     {
         $this->announced = [];
-        $this->asked = [];
         $this->customers = $customers;
 
         return new TradeLacrmImport(
             ask: function (string $question, array $payload) use ($answers): mixed {
-                $this->asked[] = $question;
                 $answer = $answers[$question] ?? null;
                 if ($answer instanceof \Throwable) throw $answer;
 

@@ -53,6 +53,7 @@ class TradeLacrmImportController extends AdminController
             $result = $this->run(importer: $importer, action: (string) ($input['action'] ?? ''));
         } catch (\Throwable $e) {
             $this->admin->jsonError($e->getMessage());
+            return;
         }
 
         $this->admin->jsonSuccess($result);
