@@ -224,7 +224,7 @@ final class TradeLacrmMapper
 
     /**
      * The first email or phone among the linked people, '' when none has one. @param array<int, array<string, mixed>> $people
-     * @param list<array<string, mixed>> $people
+     * @param array<int, array<string, mixed>> $people
      */
     private static function firstPersonText(array $people, string $field): string
     {

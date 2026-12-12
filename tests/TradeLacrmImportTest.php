@@ -54,7 +54,7 @@ final class TradeLacrmImportTest extends TestCase
     /** @return array<int, array<string, mixed>> */
     private function won(string ...$ids): array
     {
-        return \array_map(static fn(string $id): array => ['ContactId' => $id, 'ContactMetaData' => ['Name' => "Name {$id}"]], $ids);
+        return \array_values(\array_map(static fn(string $id): array => ['ContactId' => $id, 'ContactMetaData' => ['Name' => "Name {$id}"]], $ids));
     }
 
     /** @return array<string, mixed> */
