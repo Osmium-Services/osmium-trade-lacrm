@@ -18,7 +18,11 @@ final class TradeLacrmHooks
 {
     private const SERVICE_ID = 'osmium-lacrm';
 
-    /** trade.sources: offered as a customer source while the LACRM service is installed and enabled. */
+    /**
+     * trade.sources: offered as a customer source while the LACRM service is installed and enabled.
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>|null
+     */
     public static function source(array $payload): ?array
     {
         $db = $payload['dataSource'] ?? null;
@@ -37,21 +41,25 @@ final class TradeLacrmHooks
         ];
     }
 
+    /** @param array<string, mixed> $payload */
     public static function formSubmitted(array $payload): void
     {
         self::adapter($payload)?->formSubmitted($payload);
     }
 
+    /** @param array<string, mixed> $payload */
     public static function saleWon(array $payload): void
     {
         self::adapter($payload)?->saleWon($payload);
     }
 
+    /** @param array<string, mixed> $payload */
     public static function saleLost(array $payload): void
     {
         self::adapter($payload)?->saleLost($payload);
     }
 
+    /** @param array<string, mixed> $payload */
     public static function contactUpdated(array $payload): void
     {
         self::adapter($payload)?->contactUpdated($payload);
@@ -84,6 +92,7 @@ final class TradeLacrmHooks
         );
     }
 
+    /** @param array<string, mixed> $payload */
     private static function adapter(array $payload): ?TradeLacrmAdapter
     {
         $db = $payload['dataSource'] ?? null;
@@ -106,7 +115,9 @@ final class TradeLacrmHooks
         );
     }
 
-    /** @return callable(string, array): mixed */
+    /**
+     * @return callable(string, array<string, mixed>): mixed
+     */
     private static function ask(OsmiumPDO $db): callable
     {
         $hooks = new ServiceHooks(new ServiceLoader(new ServiceModel($db)));
@@ -114,7 +125,9 @@ final class TradeLacrmHooks
         return static fn(string $question, array $asked): mixed => $hooks->handle($question, $asked + ['dataSource' => $db]);
     }
 
-    /** @return callable(string, array): void */
+    /**
+     * @return callable(string, array<string, mixed>): void
+     */
     private static function announce(OsmiumPDO $db): callable
     {
         $hooks = new ServiceHooks(new ServiceLoader(new ServiceModel($db)));
@@ -122,7 +135,10 @@ final class TradeLacrmHooks
         return static fn(string $event, array $told) => $hooks->dispatch($event, $told + ['dataSource' => $db]);
     }
 
-    /** @param callable(string, array): mixed $ask */
+    /**
+     * @param callable(string, array<string, mixed>): mixed $ask
+     * @return array<string, mixed>|null
+     */
     private static function customerByRef(callable $ask, string $ref): ?array
     {
         $customer = $ask('trade.customer.lookup', ['source' => TradeLacrmMapper::SOURCE, 'sourceRef' => $ref]);

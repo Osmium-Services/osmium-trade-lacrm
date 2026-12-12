@@ -18,9 +18,9 @@ namespace Osmium\Services\TradeLacrm\Models;
 final class TradeLacrmAdapter
 {
     /**
-     * @param callable(string, array): mixed $ask Asks another service a question (a handle hook); null when nobody answers
-     * @param callable(string, array): void $announce Fires a neutral event
-     * @param callable(string): ?array $findByRef The live customer with this LACRM contact id, or null
+     * @param callable(string, array<string, mixed>): mixed $ask Asks another service a question (a handle hook); null when nobody answers
+     * @param callable(string, array<string, mixed>): void $announce Fires a neutral event
+     * @param callable(string): ?array<string, mixed> $findByRef The live customer with this LACRM contact id, or null
      * @param callable(string): void $log
      */
     public function __construct(

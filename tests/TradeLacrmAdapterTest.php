@@ -12,16 +12,16 @@ require_once __DIR__ . '/../models/TradeLacrmAdapter.php';
 
 final class TradeLacrmAdapterTest extends TestCase
 {
-    /** @var array<int, array{0: string, 1: array}> */
+    /** @var array<int, array{0: string, 1: array<string, mixed>}> */
     private array $announced = [];
-    /** @var array<int, array{0: string, 1: array}> */
+    /** @var array<int, array{0: string, 1: array<string, mixed>}> */
     private array $asked = [];
     /** @var string[] */
     private array $logged = [];
 
     /**
      * @param array<string, mixed> $answers question => what the fake LACRM answers (a Throwable is thrown)
-     * @param array<int|string, array> $customers LACRM contact id => the live customer
+     * @param array<int|string, array<string, mixed>> $customers LACRM contact id => the live customer
      */
     private function adapter(string $selected = 'lacrm', array $answers = [], array $customers = []): TradeLacrmAdapter
     {

@@ -50,7 +50,10 @@ final class TradeLacrmMapper
         ];
     }
 
-    /** A company contact has no person of its own, so its first linked person is fetched to give the contact name. */
+    /**
+     * A company contact has no person of its own, so its first linked person is fetched to give the contact name.
+     * @param array<string, mixed> $contact
+     */
     public static function needsLinkedPeople(array $contact): bool
     {
         $companyName = \trim((string) ($contact['Company Name'] ?? ''));
@@ -170,7 +173,10 @@ final class TradeLacrmMapper
         return '';
     }
 
-    /** @return array{street: string, city: string, state: string, zip: string, country: string} */
+    /**
+     * @param array<string, mixed> $contact
+     * @return array{street: string, city: string, state: string, zip: string, country: string}
+     */
     private static function contactAddress(array $contact): array
     {
         $addresses = $contact['Address'] ?? [];
@@ -216,7 +222,10 @@ final class TradeLacrmMapper
         return \implode(', ', \array_filter($lines, static fn(string $line): bool => $line !== ''));
     }
 
-    /** The first email or phone among the linked people, '' when none has one. @param array<int, array<string, mixed>> $people */
+    /**
+     * The first email or phone among the linked people, '' when none has one. @param array<int, array<string, mixed>> $people
+     * @param list<array<string, mixed>> $people
+     */
     private static function firstPersonText(array $people, string $field): string
     {
         foreach ($people as $person) {
@@ -240,7 +249,10 @@ final class TradeLacrmMapper
 
     // Forms
 
-    /** @return array{street: string, city: string, state: string, zip: string, country: string} */
+    /**
+     * @param array<string, mixed> $byLabel
+     * @return array{street: string, city: string, state: string, zip: string, country: string}
+     */
     private static function formAddress(array $byLabel, string $key): array
     {
         $value = $byLabel[$key] ?? '';
@@ -261,7 +273,12 @@ final class TradeLacrmMapper
         return $isText ? ['street' => $value] + $empty : $empty;
     }
 
-    /** The first of these labels that has an answer, trimmed ('' when none has). @param string[] $labels */
+    /**
+     * The first of these labels that has an answer, trimmed ('' when none has).
+     *
+     * @param array<string, mixed> $byLabel
+     * @param list<string> $labels
+     */
     private static function firstFilled(array $byLabel, array $labels): string
     {
         foreach ($labels as $label) {
@@ -273,7 +290,10 @@ final class TradeLacrmMapper
         return '';
     }
 
-    /** @param array{street: string, city: string, state: string, zip: string, country: string} $delivery */
+    /**
+     * @param array{street: string, city: string, state: string, zip: string, country: string} $delivery
+     * @param array<string, mixed> $byLabel
+     */
     private static function formNotes(array $byLabel, array $delivery): string
     {
         $notes = ['=== Imported from LACRM form ==='];
@@ -310,6 +330,7 @@ final class TradeLacrmMapper
     /**
      * The accounts contact: any answer whose label mentions "accounts" and a contact name, email or phone.
      *
+     * @param array<string, mixed> $byLabel
      * @return string[] lines such as "Name: Sam", empty when no such answer was given
      */
     private static function accountsContact(array $byLabel): array

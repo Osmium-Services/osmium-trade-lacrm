@@ -12,12 +12,16 @@ require_once __DIR__ . '/../models/TradeLacrmImport.php';
 
 final class TradeLacrmImportTest extends TestCase
 {
-    /** @var array<int, array{0: string, 1: array}> */
+    /** @var array<int, array{0: string, 1: array<string, mixed>}> */
     private array $announced = [];
-    /** @var array<string, array> LACRM contact id => customer, as the fake database holds them */
+    /** @var array<int|string, array<string, mixed>> LACRM contact id => customer, as the fake database holds them */
     private array $customers = [];
 
-    /** @param array<string, mixed> $answers question => answer (a Throwable is thrown) */
+    /**
+     * @param array<string, mixed> $answers question => answer (a Throwable is thrown)
+     * @param array<int|string, array<string, mixed>> $customers
+     * @param array<string, string> $emailOwners
+     */
     private function import(array $answers, array $customers = [], bool $saves = true, array $emailOwners = []): TradeLacrmImport
     {
         $this->announced = [];
@@ -53,6 +57,7 @@ final class TradeLacrmImportTest extends TestCase
         return \array_map(static fn(string $id): array => ['ContactId' => $id, 'ContactMetaData' => ['Name' => "Name {$id}"]], $ids);
     }
 
+    /** @return array<string, mixed> */
     private function company(string $name, string $email = 'x@y.test'): array
     {
         return ['Company Name' => $name, 'Email' => [['Text' => $email]]];
@@ -167,6 +172,7 @@ final class TradeLacrmImportTest extends TestCase
         $this->assertSame([], $this->announced);
     }
 
+    /** @return array<int, array<string, mixed>> */
     private function lost(string ...$ids): array
     {
         return $this->won(...$ids);

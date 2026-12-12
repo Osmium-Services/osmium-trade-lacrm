@@ -19,12 +19,12 @@ final class TradeLacrmImport
     private const SUSPENDED = 'suspended';
 
     /**
-     * @param callable(string, array): mixed $ask Asks another service a question; errors are allowed to throw
-     * @param callable(string, array): void $announce Fires a neutral event
-     * @param callable(string): ?array $findByRef The live customer with this LACRM contact id, or null
+     * @param callable(string, array<string, mixed>): mixed $ask Asks another service a question; errors are allowed to throw
+     * @param callable(string, array<string, mixed>): void $announce Fires a neutral event
+     * @param callable(string): ?array<string, mixed> $findByRef The live customer with this LACRM contact id, or null
      * @param callable(string): ?string $emailOwner The company already tied to another contact that uses this email
      *        (an email is one customer's login), or null when it is free or only a hand-made customer has it
-     * @param callable(array): ?string $check What Trade Accounts says is wrong with these customer details, or null when they are fine
+     * @param callable(array<string, mixed>): ?string $check What Trade Accounts says is wrong with these customer details, or null when they are fine
      */
     public function __construct(private $ask, private $announce, private $findByRef, private $emailOwner, private $check)
     {
@@ -119,7 +119,10 @@ final class TradeLacrmImport
 
     // Inside
 
-    /** @return string|null Why this contact was not imported, or null when it was */
+    /**
+     * @param array<string, mixed>|null $contact
+     * @return string|null Why this contact was not imported, or null when it was
+     */
     private function importOne(string $id, ?array $contact, string $fetchError): ?string
     {
         $missing = $contact === null;
@@ -146,7 +149,10 @@ final class TradeLacrmImport
         return $saved ? null : 'was not saved';
     }
 
-    /** @return array<int, array<string, mixed>> */
+    /**
+     * @param array<string, mixed> $contact
+     * @return array<int, array<string, mixed>>
+     */
     private function linkedPeople(array $contact, string $id): array
     {
         $notCompany = !TradeLacrmMapper::needsLinkedPeople($contact);

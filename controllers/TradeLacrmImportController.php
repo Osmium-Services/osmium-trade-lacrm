@@ -28,7 +28,7 @@ class TradeLacrmImportController extends AdminController
         $this->setView('trade-lacrm-import/index.phtml');
     }
 
-    public function action()
+    public function action(): void
     {
         \header('Content-Type: application/json');
 
